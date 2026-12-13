@@ -4094,7 +4094,7 @@ async function loadData(showToast=false,force=false){
   loading=(async()=>{
     try{
       setConnection(booted&&connState==='online'?'online':'connecting');
-      const data=await fetchJson(API.data+"?token="+encodeURIComponent(getToken()||''),{method:'GET'});
+      const data=await fetchJson(API.data,{method:'POST',body:new URLSearchParams({token:getToken()||''})});
       if(data._http===401||data.code===401){ forceLogout(t('sessionExpired')); return; }
       if(!data.ok) throw new Error(data.error||'bad response');
       const firstLoad=!D.user; D=normalizeData(data); { const st=pdt(D.now); if(st) NOW_OFF=st-Date.now(); } applyPerms(); if(firstLoad&&D.user&&D.user.branch){ qf.appointments='today'; } if(!can(currentSection)) showSection('home');
@@ -4827,7 +4827,7 @@ let myPhoto=null;
 function paintAvatar(){ const av=$("#userAvatar"); if(!av) return; if(myPhoto&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(myPhoto)) av.innerHTML=`<img src="${myPhoto}" alt="">`; else{ const u=getUser()||{}; av.textContent=(u.name||u.email||"?").trim().charAt(0).toUpperCase(); } }
 async function loadMyPhoto(){
   if(!D.user||!D.user.has_photo){ myPhoto=''; paintAvatar(); return; }
-  if(myPhoto===null||myPhoto===''){ try{ const d=await fetchJson(API.data+"?token="+encodeURIComponent(getToken()||'')+"&photo=1",{method:'GET'}); myPhoto=d.ok?d.photo||'':''; }catch(e){ myPhoto=''; } }
+  if(myPhoto===null||myPhoto===''){ try{ const d=await fetchJson(API.data,{method:'POST',body:new URLSearchParams({token:getToken()||'',photo:'1'})}); myPhoto=d.ok?d.photo||'':''; }catch(e){ myPhoto=''; } }
   paintAvatar();
 }
 function resizePhoto(file){
@@ -5070,11 +5070,12 @@ $("#signupForm").addEventListener("submit",async e=>{
   $("#signupSubmit").disabled=false;
 });
 $("#userChip").addEventListener("click",e=>{ if(e.target.closest('#logoutBtn')) return; openProfile(); });
-$("#logoutBtn").addEventListener("click",()=>{ clearToken(); setUser(null); booted=false; resetData(); showLogin(); });
+function serverLogout(){ const tk=getToken(); if(tk){ try{ fetch(API.auth,{method:'POST',body:new URLSearchParams({action:'logout',token:tk}),keepalive:true}).catch(()=>{}); }catch(e){} } }
+$("#logoutBtn").addEventListener("click",()=>{ serverLogout(); clearToken(); setUser(null); booted=false; resetData(); showLogin(); });
 /* shared computers: sign out after 30 idle minutes, unless "remember me" was ticked */
 const IDLE_MS=30*60000; let lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ lastAct=Date.now(); },{passive:true}));
-setInterval(()=>{ if(!$("#appRoot").hidden&&sessionStorage.getItem(AUTH_KEY)&&Date.now()-lastAct>IDLE_MS){ closeModal(); forceLogout(t('idleOut')); } },60000);
+setInterval(()=>{ if(!$("#appRoot").hidden&&sessionStorage.getItem(AUTH_KEY)&&Date.now()-lastAct>IDLE_MS){ serverLogout(); closeModal(); forceLogout(t('idleOut')); } },60000);
 
 /* ---------- mobile table labels ---------- */
 function labelTable(tbody){
