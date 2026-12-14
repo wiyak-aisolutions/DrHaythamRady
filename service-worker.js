@@ -1,10 +1,14 @@
-const CACHE_NAME = "drh-dashboard-v12";
+const CACHE_NAME = "drh-dashboard-v14";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./assets/logo-192.jpg",
   "./assets/logo-512.jpg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/icon-maskable-512.png",
+  "./assets/apple-touch-icon.png",
   "./assets/wy-horizontal.png",
   "./assets/wy-horizontal-white.png"
 ];
