@@ -1,4 +1,4 @@
-const CACHE_NAME = "drh-dashboard-v14";
+const CACHE_NAME = "drh-dashboard-v15";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
