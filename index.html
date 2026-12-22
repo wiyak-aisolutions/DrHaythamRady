@@ -3442,6 +3442,9 @@ html[data-theme] body:not(#_) .hd-grid{grid-template-columns:repeat(auto-fill,mi
 @media (min-width:861px){html[data-theme] body:not(#_) header.top{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease!important;will-change:transform}html[data-theme] body:not(#_) header.top.top-hide{transform:translateY(calc(-100% - 24px))!important;opacity:0!important;pointer-events:none}}
 @media (min-width:861px) and (prefers-reduced-motion:reduce){html[data-theme] body:not(#_) header.top{transition:none!important}}
 
+/* the bar returns over the page while scrolling up: near-solid, so no text reads through it */
+@media (min-width:861px){html[data-theme] body:not(#_) header.top{top:0!important;background:linear-gradient(rgba(255,255,255,.97),rgba(255,255,255,.97)) padding-box,linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) border-box!important}html[data-theme="dark"] body:not(#_) header.top{background:linear-gradient(rgba(24,24,30,.98),rgba(24,24,30,.98)) padding-box,linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) border-box!important}}
+
 /* v72e: phone top bar stays at the top of the page and scrolls away with it; only the status-bar area stays covered */
 @media (max-width:860px){html[data-theme] body:not(#_) .main>.m-topbar{position:relative!important;top:auto!important}html[data-theme] body:not(#_) .main::before{height:env(safe-area-inset-top,0px)!important}}
 
